@@ -2,8 +2,8 @@ import Link from "next/link";
 import Monogram from "./Monogram";
 
 const cols = [
-  { title: "Shop", links: [["Women", "/shop?c=women"], ["Men", "/shop?c=men"], ["Footwear", "/shop?c=shoes"], ["qBand & qPad", "/shop?c=devices"]] },
-  { title: "Quest View", links: [["Membership", "/quest-view"], ["Duet Bundle", "/duet"], ["Find your plan", "/plans"], ["Pricing", "/pricing"]] },
+  { title: "Shop", links: [["qLoop", "/qloop"], ["Duet bundle", "/duet"], ["Activewear", "/activewear"], ["Shop all", "/shop"]] },
+  { title: "Quest View", links: [["Membership", "/quest-view"], ["Quest View Pro", "/quest-view/pro"], ["Find your plan", "/plans"], ["Pricing", "/pricing"]] },
   { title: "Company", links: [["Team", "/team"], ["Care partners", "/care-partners"], ["Research", "/research"], ["Contact", "/contact"]] }
 ];
 

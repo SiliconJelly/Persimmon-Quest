@@ -9,7 +9,7 @@ export const SHOP_TABS: { id: TabId; label: string }[] = [
   { id: "men", label: "Men" },
   { id: "shoes", label: "Footwear" },
   { id: "accessories", label: "Accessories" },
-  { id: "devices", label: "qBand & qPad" }
+  { id: "devices", label: "Devices" }
 ];
 
 /** Reads the tab from ?c=, and still understands older ?gender= and ?category= links. */
@@ -21,12 +21,12 @@ export function tabFromParams(params: { get: (k: string) => string | null }): Ta
   const category = params.get("category");
   if (category === "Shoes") return "shoes";
   if (category === "Accessories") return "accessories";
-  if (category === "Duet") return "devices";
+  if (category === "Duet" || category === "Wrist") return "devices";
   return "all";
 }
 
 /** Which tab a product lives under, for breadcrumbs. */
 export function tabForProduct(p: Product): (typeof SHOP_TABS)[number] {
-  const id: TabId = p.category === "Shoes" ? "shoes" : p.category === "Accessories" ? "accessories" : p.category === "Duet" ? "devices" : p.gender === "men" ? "men" : "women";
+  const id: TabId = p.category === "Shoes" ? "shoes" : p.category === "Accessories" ? "accessories" : p.category === "Duet" || p.category === "Wrist" ? "devices" : p.gender === "men" ? "men" : "women";
   return SHOP_TABS.find((t) => t.id === id)!;
 }

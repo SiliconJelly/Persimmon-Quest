@@ -47,7 +47,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       {product.category === "Duet" && <DeviceStory product={product} />}
       {related.length > 0 && (
         <section className="q-section" aria-labelledby="related-title" style={{ paddingBottom: 0 }}>
-          <h2 id="related-title" className="q-h2" style={{ marginBottom: 40 }}>{product.category === "Duet" ? "Pairs well with" : "Wear it with"}</h2>
+          <h2 id="related-title" className="q-h2" style={{ marginBottom: 40 }}>{product.category === "Duet" || product.category === "Wrist" ? "Pairs well with" : "Wear it with"}</h2>
           <div className="q-grid q-grid--4">{related.map((p) => <ProductCard key={p.slug} product={p} audience={audience} />)}</div>
         </section>
       )}

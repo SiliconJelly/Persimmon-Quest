@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AutoVideo from "../components/site/AutoVideo";
+import LoopLabs from "../components/site/LoopLabs";
 import { Reveal } from "../components/site/HomeMotion";
 import { AGEING_STUDIES, CASES, CaseVisual, HEADBAND_STUDIES, type Study } from "../components/site/ResearchCases";
 
@@ -59,9 +60,10 @@ export default function ResearchPage() {
       <header className="q-shell q-pagehead q-research__head">
         <span className="q-mono q-mono--bronze">Our research</span>
         <h1 className="q-display-xl">Cyborg fashion<br /><em>the gentle kind</em></h1>
-        <p className="q-lead">Clothes, a headband and a home screen that sense the body and the mind, with nothing under the skin. Every direction below starts from published research you can read for yourself, and is shaped with the older adults who will wear it.</p>
+        <p className="q-lead">Clothes, a headband, a wristband and a home screen that sense the body and the mind, with nothing under the skin. Every direction below starts from published research you can read for yourself, and is shaped with the older adults who will wear it.</p>
         <nav className="q-research__toc" aria-label="On this page">
           <a href="#persimmon-ai">Persimmon AI</a>
+          <a href="#qloop-labs">qLoop Labs</a>
           {CASES.map((c) => <a key={c.id} href={`#${c.id}`}>{c.title}</a>)}
           <a href="#evidence">Research you can check</a>
         </nav>
@@ -104,6 +106,8 @@ export default function ResearchPage() {
           <p className="q-ai__note">Persimmon AI suggests, you decide. General wellness, not medical advice.</p>
         </div>
       </section>
+
+      <LoopLabs />
 
       <div className="q-shell q-research__list">
         {CASES.map((c) => (

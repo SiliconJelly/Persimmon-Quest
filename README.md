@@ -1,6 +1,6 @@
 # Persimmon Quest
 
-Active wellness for better ageing: Sage Duo, our qBand EEG headband, and qPad One work as one, with Quest View and biosensing activewear that turns everyday movement into small daily quests.
+Active wellness for every age, sensed in four places: qBand on the head (Sage Duo), qLoop on the wrist, activewear on the body and Quest Stride on the feet, joined by Quest View on qPad and the phone. Quest View Pro brings the same view to youth football coaches.
 Live at [persimmon.quest](https://persimmon.quest) · [LinkedIn](https://www.linkedin.com/company/persimmon-quest/) · [Instagram](https://www.instagram.com/persimmon.quest/)
 
 > **News:** Persimmon Quest has just been selected for the **eWEAR Health Prize @ Stanford U.**
@@ -37,7 +37,7 @@ tests/                  integrity tests for the catalog and media
 
 ### Pages
 
-`/` home · `/duet` (Sage Duo and qPad One) · `/quest-view` · `/shop` and `/shop/[slug]` · `/bag` · `/plans` (wellness profile) · `/pricing` · `/research` · `/team` · `/care-partners` (silver towns and care facilities) · `/contact`. `/platform` redirects to `/care-partners`, and older product slugs (such as the Brainwear names) still open their product.
+`/` home · `/qloop` (the wristband) · `/duet` (Sage Duo and qPad One) · `/activewear` (biosensing activewear and Quest Stride) · `/quest-view` and `/quest-view/pro` (for football clubs) · `/shop` and `/shop/[slug]` · `/bag` · `/plans` (wellness profile) · `/pricing` · `/research` (with qLoop Labs) · `/team` · `/care-partners` (silver towns and care facilities) · `/contact`. `/platform` redirects to `/care-partners`, and older product slugs (such as the Brainwear names) still open their product.
 
 ### Data
 
@@ -47,6 +47,7 @@ tests/                  integrity tests for the catalog and media
 | `src/app/sensors.ts` | Sensor slots per garment, modules, wellness insights and bag pricing |
 | `src/app/data.ts` | Team and frequently asked questions |
 | `src/app/components/site/ResearchCases.tsx` | Research directions and the published studies they build on |
+| `src/app/components/site/LoopLabs.tsx` | qLoop Labs: wristband use cases, their evidence level and studies |
 | `src/app/plans/quiz.ts` | Wellness profile questions and scoring |
 
 ### Media (`public/media`)
@@ -57,6 +58,7 @@ tests/                  integrity tests for the catalog and media
 | `shop/edits`, `shop/scenes` | Outdoor stories and in-use scenes |
 | `film` | Every film as H.264 MP4, with a `.webp` poster and a `-phone.mp4` cut where phones show it large |
 | `site/qband-sage-duo` | The homepage story: Sage Duo from three angles, the brain, qPad with its screen off, and its screen photos |
+| `site/qloop` | The qLoop chapter and pages: the band in Sage, Stone and Graphite, and the people wearing it |
 | `site/closing`, `site/day`, `site/material` | Homepage ending, the Duet page day strip, material stills |
 | `site/hero`, `site/people`, `site/partners`, `site/research` | Chronophotography, portraits for qPad screens, partner marks, research imagery |
 | `team` | Team portraits |
@@ -75,6 +77,7 @@ The site will greet visitors in their own language, with prices in their currenc
 ## House style
 
 - Copy is plain and warm, written for older adults. No em dashes, and no punctuation in titles.
-- qBand is the word for our headbands; Sage Duo is the model in the Duet bundle.
+- q is for devices (qBand, qLoop, qPad); Quest names the shoe and the view (Quest Stride, Quest View); the clothes are simply Activewear. Sage Duo is the qBand model in the Duet bundle.
+- Quest View Pro never ranks players: coaches see colours and reasons, never raw data.
 - Films and photos share one grade: muted colour and a warm tint, baked into the files by `scripts/studio` (no CSS filters on video, which iPhones can stop playing), with fine grain over stills (`.q-grain` in `pq.css`).
 - Prices in the catalog are placeholders until confirmed.

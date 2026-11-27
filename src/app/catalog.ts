@@ -55,7 +55,7 @@ export type Product = {
   tags: string[];
   name: string;
   ritual: RitualId;
-  category: "Tops" | "Bottoms" | "Outerwear" | "Shoes" | "Accessories" | "Duet";
+  category: "Tops" | "Bottoms" | "Outerwear" | "Shoes" | "Accessories" | "Duet" | "Wrist";
   price: number;
   line: string;
   /** Transparent cutout of the default colour. */
@@ -285,6 +285,30 @@ export const products: Product[] = [
     fabric: "Brushed knit, palm pads, wrist cuff pod", sizes: ["S", "M", "L"],
     specs: {
       Pearl: { hex: "#c0b8b5", worn: "none", context: "Hand in the Everyday Glove on a bicycle grip in the park" }
+    }
+  }),
+
+  /* ---------- qLoop, the screenless wristband ---------- */
+  product({
+    slug: "qloop", gender: "unisex", name: "qLoop", ritual: "walk", category: "Wrist", price: 288000,
+    tags: ["device"],
+    line: "A screenless band for sleep, recovery and load.",
+    usage: "For sleep, morning walks, stretching at home and the pitch.",
+    senses: ["Sleep and recovery", "Heart rate and HRV", "Skin temperature", "Steps, sprints and training load"],
+    fabric: "Soft touch band, a pebble pod with a persimmon light seam, and a press clasp", sizes: ["One size"],
+    specs: {
+      Sage: {
+        hex: "#5d6b4b", worn: "none", context: "Two people stretching at home, both wearing qLoop",
+        views: { seam: ["Light seam", "Close up of the Sage qLoop pod and its persimmon light seam"] }
+      },
+      Stone: {
+        hex: "#8b8178", worn: "none", context: "Woman on a morning walk in the park, wearing a Stone qLoop",
+        views: { seam: ["Light seam", "Close up of the Stone qLoop pod and its persimmon light seam"] }
+      },
+      Graphite: {
+        hex: "#3b3937", worn: "none", context: "Young footballer lacing up before training, a Graphite qLoop on the wrist",
+        views: { seam: ["Light seam", "Close up of the Graphite qLoop pod and its persimmon light seam"] }
+      }
     }
   }),
 

@@ -8,16 +8,17 @@ import { products, thumbFor, won } from "../../catalog";
 import { useBag } from "./BagContext";
 import Monogram, { EMBLEM } from "./Monogram";
 
-// What there is to buy, in the order people choose it: the bundle, the membership, the clothes and shoes, then prices
+// The lineup in body order (wrist, head, body), then the view that joins them, the science, and the shop
 const links = [
+  { label: "qLoop", href: "/qloop" },
   { label: "Duet", href: "/duet" },
+  { label: "Activewear", href: "/activewear" },
   { label: "Quest View", href: "/quest-view" },
-  { label: "Activewear", href: "/shop?c=activewear" },
-  { label: "Footwear", href: "/shop?c=shoes" },
-  { label: "Pricing", href: "/pricing" }
+  { label: "Research", href: "/research" },
+  { label: "Shop", href: "/shop" }
 ];
-// Who we are and the science behind it, listed small under the menu
-const moreLinks = [{ label: "Research", href: "/research" }, { label: "Team", href: "/team" }];
+// Prices, coaches and who we are, listed small under the menu
+const moreLinks = [{ label: "Pricing", href: "/pricing" }, { label: "For coaches", href: "/quest-view/pro" }, { label: "Team", href: "/team" }];
 
 // How far the visitor must scroll up, continuously, before the bar comes back.
 const SHOW_AFTER_UP_PX = 72;
@@ -68,7 +69,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
         <label className="q-search__field">
           <Search size={20} aria-hidden="true" />
           <span className="q-sr">Search products</span>
-          <input ref={inputRef} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Polo, shoes, headband…" autoComplete="off" />
+          <input ref={inputRef} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="qLoop, polo, headband…" autoComplete="off" />
         </label>
       </form>
       <p className="q-mono" style={{ margin: "14px 8px 0" }} aria-live="polite">
@@ -176,7 +177,8 @@ export default function Nav() {
   const isActive = (href: string) => {
     const [path, q] = href.split("?");
     if (q) return pathname === path && new URLSearchParams(query).toString().includes(q);
-    if (path === "/shop") return pathname === "/shop" && !query;
+    if (path === "/shop") return pathname === "/shop" || pathname.startsWith("/shop/");
+    if (path === "/quest-view") return pathname === "/quest-view";
     return pathname === path || pathname.startsWith(`${path}/`);
   };
 

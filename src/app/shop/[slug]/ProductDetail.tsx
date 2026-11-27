@@ -8,6 +8,7 @@ import { useBag } from "../../components/site/BagContext";
 import SensorMap from "../../components/site/SensorMap";
 import StrideDetails from "./StrideDetails";
 import { DeviceDetails } from "./DeviceStory";
+import { LoopDetails } from "./LoopDetails";
 import { capacity, isWear, moduleById, slotMaps } from "../../sensors";
 
 export default function ProductDetail({ product }: { product: Product }) {
@@ -134,7 +135,7 @@ export default function ProductDetail({ product }: { product: Product }) {
           );
         })()}
 
-        {stride ? <StrideDetails free={capacity(product.slug).free} fabric={product.fabric} /> : product.category === "Duet" ? <DeviceDetails product={product} /> : (
+        {stride ? <StrideDetails free={capacity(product.slug).free} fabric={product.fabric} /> : product.category === "Duet" ? <DeviceDetails product={product} /> : product.category === "Wrist" ? <LoopDetails product={product} /> : (
           <div className="q-acc">
             <details open>
               <summary>What it notices <Plus size={20} aria-hidden="true" /></summary>

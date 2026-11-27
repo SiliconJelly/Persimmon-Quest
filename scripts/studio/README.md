@@ -20,6 +20,7 @@ python3 -I story.py ../..               # the homepage opening (site/qband-sage-
 python3 -I closing.py ../..             # the homepage ending: Sage Duo and the Quest Hood, each from three angles
 python3 -I day.py ../..                 # the Duet page's day strip: Sage Duo from a morning walk to an evening read
 python3 -I knit.py ../..                # the lookbook backdrop: feather jacquard and its sensor pod as a relief
+python3 -I qloop.py ../..               # qLoop: Sage, Stone and Graphite (recoloured) on the sweep, seam close ups, and the graded photos (raw files in PQ_PHOTOS/qloop)
 swiftc -O film.swift -o .cache/film && python3 -I film.py ../..   # the Duet page film: Sage Duo, circled and back
 FFMPEG=/path/to/ffmpeg python3 -I webfilm.py ../.. [name ...]   # every film for the web (or just those named), with posters and phone cuts
 ```

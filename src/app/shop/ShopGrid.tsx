@@ -14,7 +14,7 @@ function inTab(p: Product, tab: TabId) {
   if (tab === "women" || tab === "men") return apparel.indexOf(p.category) > -1 && (p.gender === tab || p.gender === "unisex");
   if (tab === "shoes") return p.category === "Shoes";
   if (tab === "accessories") return p.category === "Accessories";
-  return p.category === "Duet";
+  return p.category === "Duet" || p.category === "Wrist";
 }
 
 // "All" reads as a catalogue: one shelf per kind of piece, in the order people shop them.
@@ -24,7 +24,7 @@ const SHELVES: { title: string; test: (p: Product) => boolean; audience?: Audien
   { title: "Outerwear for both", test: (p) => p.category === "Outerwear" },
   { title: "Footwear", test: (p) => p.category === "Shoes" },
   { title: "Accessories", test: (p) => p.category === "Accessories" },
-  { title: "qBand & qPad", test: (p) => p.category === "Duet" }
+  { title: "Devices", test: (p) => p.category === "Duet" || p.category === "Wrist" }
 ];
 
 const SORTS = [
